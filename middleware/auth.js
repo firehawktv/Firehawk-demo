@@ -4,10 +4,22 @@ function hasSession(req) {
   return Boolean(req.session && req.session.authenticated);
 }
 
+const MIN_TOKEN_LENGTH = 32;
+
+// A short API_TOKEN is guessable, so it disables bearer auth rather than weakening it
+const apiToken = (() => {
+  const token = process.env.API_TOKEN || '';
+  if (token && token.length < MIN_TOKEN_LENGTH) {
+    console.warn(`API_TOKEN ignored: it must be at least ${MIN_TOKEN_LENGTH} characters. Bearer auth is off.`);
+    return '';
+  }
+  return token;
+})();
+
 // Constant-time compare of the request's bearer token against API_TOKEN.
-// With no API_TOKEN configured, bearer auth is disabled.
+// With no usable API_TOKEN configured, bearer auth is disabled.
 function hasValidToken(req) {
-  const expected = process.env.API_TOKEN;
+  const expected = apiToken;
   if (!expected) return false;
   const match = /^Bearer\s+(.+)$/i.exec(req.get('authorization') || '');
   if (!match) return false;

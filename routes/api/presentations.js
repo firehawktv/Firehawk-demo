@@ -69,7 +69,6 @@ router.post('/', async (req, res) => {
       theme,
       primaryColor,
       backgroundColor,
-      password,
       expiresAt
     } = req.body;
 
@@ -89,7 +88,6 @@ router.post('/', async (req, res) => {
       theme: theme || 'dark',
       primaryColor,
       backgroundColor,
-      password,
       expiresAt
     });
 
@@ -115,7 +113,6 @@ router.put('/:id', async (req, res) => {
       theme,
       primaryColor,
       backgroundColor,
-      password,
       expiresAt,
       isActive
     } = req.body;
@@ -139,11 +136,6 @@ router.put('/:id', async (req, res) => {
       expiresAt,
       isActive
     };
-
-    // Only update password if provided
-    if (password) {
-      updateData.password = password;
-    }
 
     const presentation = await Presentation.findByIdAndUpdate(
       req.params.id,

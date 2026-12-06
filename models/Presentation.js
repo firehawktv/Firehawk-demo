@@ -62,11 +62,6 @@ const PresentationSchema = new mongoose.Schema({
   lastViewed: {
     type: Date
   },
-  // Optional password protection
-  password: {
-    type: String,
-    select: false // Don't include in queries by default
-  },
   expiresAt: {
     type: Date // Optional expiration date
   }
