@@ -1,5 +1,7 @@
 # MCP server for Firehawk presentations — investigation
 
+_Built: see [mcp.md](mcp.md). Thumbnails were dropped: tags and categories are reliable enough._
+
 **Question:** Can an agent (Claude) build a `/hello/<slug>` presentation page by picking
 sample videos itself, or by offering a shortlist for you to choose from?
 

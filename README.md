@@ -13,6 +13,7 @@ A custom CMS for managing video presentations with Mux.com integration. Features
 - **Responsive Design**: Works on desktop, tablet, and mobile
 - **View Tracking**: Track presentation views and last viewed dates
 - **Expiration Dates**: Optional expiration for time-limited presentations
+- **MCP endpoint**: Let Claude pick sample videos and draft presentations (see [docs/mcp.md](docs/mcp.md))
 
 ## Tech Stack
 

@@ -47,6 +47,7 @@ const { requireApiAuth } = require('./middleware/auth');
 app.use('/api', requireApiAuth);
 app.use('/api/videos', require('./routes/api/videos'));
 app.use('/api/presentations', require('./routes/api/presentations'));
+app.use('/mcp', requireApiAuth, require('./routes/mcp'));
 app.use('/admin', require('./routes/admin'));
 app.use('/hello', require('./routes/presentation'));
 
