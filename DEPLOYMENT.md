@@ -16,7 +16,7 @@ Have these ready before you start:
 | Mux API credentials | From [dashboard.mux.com/settings/access-tokens](https://dashboard.mux.com/settings/access-tokens) |
 | Git access to this repo | SSH key or HTTPS credentials |
 
-> **Security note:** The `/admin` routes have no authentication. Before going live, either restrict access by IP in nginx or add an auth layer. Do not expose a public URL without doing this first.
+> **Security note:** `/admin` requires the login set by `ADMIN_USERNAME` / `ADMIN_PASSWORD_HASH`. `/api/*` requires either that login session or `Authorization: Bearer <API_TOKEN>`. Set strong values for both before going live.
 
 ---
 

@@ -6,6 +6,8 @@ const bcrypt = require('bcryptjs');
 const Video = require('../models/Video');
 const Presentation = require('../models/Presentation');
 const muxService = require('../services/muxService');
+const { requireSession } = require('../middleware/auth');
+const { renderPresentation } = require('../services/renderPresentation');
 
 // ==================== HELPERS ====================
 
@@ -15,15 +17,10 @@ function flash(req, type, msg) {
 
 // ==================== AUTH ====================
 
-function requireAuth(req, res, next) {
-  if (req.session && req.session.authenticated) return next();
-  res.redirect('/admin/login');
-}
-
 // Protect all routes except /login
 router.use((req, res, next) => {
   if (req.path === '/login') return next();
-  requireAuth(req, res, next);
+  requireSession(req, res, next);
 });
 
 // GET /admin/login
@@ -426,6 +423,22 @@ router.post('/presentations', upload.single('clientLogoFile'), async (req, res) 
   } catch (error) {
     flash(req, 'error', error.message);
     res.redirect('/admin/presentations/new');
+  }
+});
+
+// Preview a presentation as the client sees it, including drafts (inactive) and
+// expired ones. Does not count as a view or send the view notification.
+router.get('/presentations/:id/preview', async (req, res, next) => {
+  try {
+    const presentation = await Presentation.findById(req.params.id)
+      .populate({ path: 'videos', match: { isActive: true } });
+    if (!presentation) {
+      flash(req, 'error', 'Presentation not found');
+      return res.redirect('/admin/presentations');
+    }
+    renderPresentation(res, presentation);
+  } catch (error) {
+    next(error);
   }
 });
 

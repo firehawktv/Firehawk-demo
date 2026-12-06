@@ -11,7 +11,8 @@
   <h1 class="text-3xl font-bold text-white"><%= presentation ? 'Edit Presentation' : 'Create Presentation' %></h1>
   <% if (presentation) { %>
     <p class="mt-2 text-gray-400">
-      Public URL: <a href="/hello/<%= presentation.slug %>" target="_blank" class="text-blue-400 hover:underline">/hello/<%= presentation.slug %></a>
+      Public URL: /hello/<%= presentation.slug %>
+      &middot; <a href="/admin/presentations/<%= presentation._id %>/preview" target="_blank" class="text-blue-400 hover:underline">Preview</a>
     </p>
   <% } %>
 </div>

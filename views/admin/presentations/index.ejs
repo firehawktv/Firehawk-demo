@@ -59,12 +59,13 @@
       <!-- Actions -->
       <div class="px-4 py-3 border-t border-gray-700 flex justify-between items-center">
         <div class="flex items-center space-x-2">
-          <a href="/hello/<%= pres.slug %>" target="_blank"
+          <a href="/admin/presentations/<%= pres._id %>/preview" target="_blank"
+             title="Preview (doesn't count as a client view)"
              class="text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
             </svg>
-            View
+            Preview
           </a>
           <button onclick="copyLink('/hello/<%= pres.slug %>')"
                   class="text-gray-400 hover:text-gray-300 text-sm flex items-center">

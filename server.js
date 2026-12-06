@@ -43,6 +43,8 @@ app.use((req, res, next) => {
 });
 
 // Routes
+const { requireApiAuth } = require('./middleware/auth');
+app.use('/api', requireApiAuth);
 app.use('/api/videos', require('./routes/api/videos'));
 app.use('/api/presentations', require('./routes/api/presentations'));
 app.use('/admin', require('./routes/admin'));

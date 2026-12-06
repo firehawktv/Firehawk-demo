@@ -42,6 +42,8 @@ picker UI, but client support is uneven; not worth it for v1.
 
 ## Things that must change first
 
+_Status: 1–3 done (`/api` auth via session or `API_TOKEN`, admin preview route). 4 open._
+
 1. **`/api/videos` and `/api/presentations` are unauthenticated.** Anyone who finds the
    URL can create, edit or delete everything. Fix this regardless of MCP (session auth
    or the same bearer token). The DEPLOYMENT.md note about `/admin` being open is also
